@@ -1,0 +1,29 @@
+# Central settings for the project. All dates are inclusive.
+
+# Data is downloaded from here: one extra year (2009) is only a WARM-UP
+# so that 12-month returns and the 200-day moving average exist from Jan 2010.
+download_start: "2009-01-01"
+
+# First month-end for which features are kept.
+feature_start: "2010-01-01"
+
+# Fixed data splits. The TEST period is LOCKED: never train or tune on it.
+splits:
+  train:      {start: "2010-01-01", end: "2019-12-31"}
+  validation: {start: "2020-01-01", end: "2021-12-31"}
+  test:       {start: "2022-01-01", end: null}   # null = latest available
+
+benchmark_ticker: "^NSEI"
+
+# Placeholder cost, used in a later phase: 0.1% of traded value, per side.
+transaction_cost: 0.001
+
+cleaning:
+  max_ffill_days: 3          # forward-fill gaps of at most this many trading days
+  max_daily_move: 0.35       # a bigger one-day move = unadjusted corporate action
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  reports_dir: "reports"
+  universe: "config/universe.yaml"

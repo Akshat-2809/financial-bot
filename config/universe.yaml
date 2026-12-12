@@ -1,0 +1,68 @@
+# Nifty 50 universe, as yfinance ".NS" tickers.
+#
+# !!! WARNING: VERIFY THIS LIST AGAINST NSE BEFORE RELYING ON IT !!!
+# It was written from memory (constituents as of late 2025) and NSE
+# reshuffles the index twice a year. Check the official list at
+# https://www.niftyindices.com (Nifty 50 -> constituents) and fix any differences.
+#
+# KNOWN LIMITATION - SURVIVORSHIP BIAS:
+# We use TODAY's constituents for the whole 2010-today history. Companies
+# that were in the index in the past but later dropped out (often because
+# they did badly) are missing, so historical results will look better
+# than what an investor could really have achieved. Discussed in the report.
+#
+# corporate_action: true marks tickers known to be affected by a demerger
+# or rename. It only changes the exclusion reason text; the data checks in
+# clean.py decide whether a ticker is kept.
+
+stocks:
+  - {ticker: ADANIENT.NS,   name: Adani Enterprises,                   sector: Metals & Mining}
+  - {ticker: ADANIPORTS.NS, name: Adani Ports and SEZ,                 sector: Services}
+  - {ticker: APOLLOHOSP.NS, name: Apollo Hospitals,                    sector: Healthcare}
+  - {ticker: ASIANPAINT.NS, name: Asian Paints,                        sector: Consumer Durables}
+  - {ticker: AXISBANK.NS,   name: Axis Bank,                           sector: Financial Services}
+  - {ticker: BAJAJ-AUTO.NS, name: Bajaj Auto,                          sector: Automobile}
+  - {ticker: BAJFINANCE.NS, name: Bajaj Finance,                       sector: Financial Services}
+  - {ticker: BAJAJFINSV.NS, name: Bajaj Finserv,                       sector: Financial Services}
+  - {ticker: BEL.NS,        name: Bharat Electronics,                  sector: Capital Goods}
+  - {ticker: BHARTIARTL.NS, name: Bharti Airtel,                       sector: Telecommunication}
+  - {ticker: CIPLA.NS,      name: Cipla,                               sector: Healthcare}
+  - {ticker: COALINDIA.NS,  name: Coal India,                          sector: Oil Gas & Fuels}
+  - {ticker: DRREDDY.NS,    name: Dr. Reddy's Laboratories,            sector: Healthcare}
+  - {ticker: EICHERMOT.NS,  name: Eicher Motors,                       sector: Automobile}
+  - {ticker: ETERNAL.NS,    name: Eternal (formerly Zomato),           sector: Consumer Services, corporate_action: true}
+  - {ticker: GRASIM.NS,     name: Grasim Industries,                   sector: Construction Materials}
+  - {ticker: HCLTECH.NS,    name: HCL Technologies,                    sector: Information Technology}
+  - {ticker: HDFCBANK.NS,   name: HDFC Bank,                           sector: Financial Services}
+  - {ticker: HDFCLIFE.NS,   name: HDFC Life Insurance,                 sector: Financial Services}
+  - {ticker: HINDALCO.NS,   name: Hindalco Industries,                 sector: Metals & Mining}
+  - {ticker: HINDUNILVR.NS, name: Hindustan Unilever,                  sector: FMCG}
+  - {ticker: ICICIBANK.NS,  name: ICICI Bank,                          sector: Financial Services}
+  - {ticker: INDIGO.NS,     name: InterGlobe Aviation,                 sector: Services}
+  - {ticker: INFY.NS,       name: Infosys,                             sector: Information Technology}
+  - {ticker: ITC.NS,        name: ITC,                                 sector: FMCG}
+  - {ticker: JIOFIN.NS,     name: Jio Financial Services,              sector: Financial Services, corporate_action: true}
+  - {ticker: JSWSTEEL.NS,   name: JSW Steel,                           sector: Metals & Mining}
+  - {ticker: KOTAKBANK.NS,  name: Kotak Mahindra Bank,                 sector: Financial Services}
+  - {ticker: LT.NS,         name: Larsen & Toubro,                     sector: Construction}
+  - {ticker: M&M.NS,        name: Mahindra & Mahindra,                 sector: Automobile}
+  - {ticker: MARUTI.NS,     name: Maruti Suzuki India,                 sector: Automobile}
+  - {ticker: MAXHEALTH.NS,  name: Max Healthcare Institute,            sector: Healthcare}
+  - {ticker: NESTLEIND.NS,  name: Nestle India,                        sector: FMCG}
+  - {ticker: NTPC.NS,       name: NTPC,                                sector: Power}
+  - {ticker: ONGC.NS,       name: Oil and Natural Gas Corporation,     sector: Oil Gas & Fuels}
+  - {ticker: POWERGRID.NS,  name: Power Grid Corporation of India,     sector: Power}
+  - {ticker: RELIANCE.NS,   name: Reliance Industries,                 sector: Oil Gas & Fuels}
+  - {ticker: SBILIFE.NS,    name: SBI Life Insurance,                  sector: Financial Services}
+  - {ticker: SBIN.NS,       name: State Bank of India,                 sector: Financial Services}
+  - {ticker: SHRIRAMFIN.NS, name: Shriram Finance,                     sector: Financial Services, corporate_action: true}
+  - {ticker: SUNPHARMA.NS,  name: Sun Pharmaceutical Industries,       sector: Healthcare}
+  - {ticker: TATACONSUM.NS, name: Tata Consumer Products,              sector: FMCG}
+  - {ticker: TMPV.NS,       name: Tata Motors Passenger Vehicles,      sector: Automobile, corporate_action: true}
+  - {ticker: TATASTEEL.NS,  name: Tata Steel,                          sector: Metals & Mining}
+  - {ticker: TCS.NS,        name: Tata Consultancy Services,           sector: Information Technology}
+  - {ticker: TECHM.NS,      name: Tech Mahindra,                       sector: Information Technology}
+  - {ticker: TITAN.NS,      name: Titan Company,                       sector: Consumer Durables}
+  - {ticker: TRENT.NS,      name: Trent,                               sector: Consumer Services}
+  - {ticker: ULTRACEMCO.NS, name: UltraTech Cement,                    sector: Construction Materials}
+  - {ticker: WIPRO.NS,      name: Wipro,                               sector: Information Technology}
