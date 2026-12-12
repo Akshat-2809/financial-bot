@@ -15,8 +15,14 @@ splits:
 
 benchmark_ticker: "^NSEI"
 
-# Placeholder cost, used in a later phase: 0.1% of traded value, per side.
-transaction_cost: 0.001
+# Transaction cost as a fraction of traded value, charged on each side (buy or sell).
+# Approx: STT 0.1% + exchange/SEBI/stamp/GST ~0.02% + slippage ~0.03% per side;
+# zero brokerage on delivery trades.
+cost_per_side: 0.0015
+
+# Annual return on cash. APPROXIMATION of the Indian 91-day T-bill yield;
+# in reality it varied over 2010-2021. Converted to monthly in the backtester.
+risk_free_annual: 0.065
 
 cleaning:
   max_ffill_days: 3          # forward-fill gaps of at most this many trading days
