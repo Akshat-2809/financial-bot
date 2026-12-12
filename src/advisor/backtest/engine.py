@@ -8,6 +8,7 @@ At each rebalance date t (in order):
   5. gross    = sum target_i * fwd_return_1m_i + cash * rf_monthly
   6. net      = gross - cost                     (simple cost formula)
   7. drift: stock i ends the month at target_i * (1 + fwd_i) / (1 + gross)
+Steps 3-7 live in portfolio_step(), which the RL environment also uses.
 
 PERIOD RULE: a month belongs to the period in which its return is EARNED
 (the next month-end, t+1). E.g. validation starts with the decision made on
@@ -16,6 +17,7 @@ PERIOD RULE: a month belongs to the period in which its return is EARNED
 
 from dataclasses import dataclass
 
+import numpy as np
 import pandas as pd
 
 from advisor.features.monthly import FEATURE_COLUMNS, TARGET_COLUMN
@@ -37,6 +39,23 @@ def monthly_rate(annual_rate: float) -> float:
     return (1 + annual_rate) ** (1 / 12) - 1
 
 
+def portfolio_step(target: np.ndarray, drifted: np.ndarray, fwd: np.ndarray,
+                   cost_per_side: float, rf_monthly: float):
+    """One month of portfolio arithmetic. Shared by the backtester and the RL env
+    so the two can never disagree.
+
+    target, drifted, fwd: arrays over the stocks (same order).
+    Returns (gross, net, turnover, cost, new_drifted).
+    """
+    turnover = np.abs(target - drifted).sum()
+    cost = turnover * cost_per_side
+    cash = 1 - target.sum()
+    gross = (target * fwd).sum() + cash * rf_monthly
+    net = gross - cost
+    new_drifted = target * (1 + fwd) / (1 + gross)
+    return gross, net, turnover, cost, new_drifted
+
+
 def simulate(strategy: Strategy, panel: pd.DataFrame, decision_dates: pd.DatetimeIndex,
              earn_dates: pd.DatetimeIndex, cost_per_side: float,
              rf_monthly: float) -> BacktestResult:
@@ -51,19 +70,15 @@ def simulate(strategy: Strategy, panel: pd.DataFrame, decision_dates: pd.Datetim
     gross_list, net_list, weight_rows, turnover_list, cost_list = [], [], [], [], []
     for date in decision_dates:
         features_at_t = panel.loc[date, FEATURE_COLUMNS]   # target column removed
-        fwd = panel.loc[date, TARGET_COLUMN]
+        fwd = panel.loc[date, TARGET_COLUMN].reindex(tickers)
 
         target = strategy.decide(date, features_at_t, drifted.copy())
         validate_weights(target, tickers)
         target = target.reindex(tickers)
 
-        turnover = (target - drifted).abs().sum()
-        cost = turnover * cost_per_side
-        cash = 1 - target.sum()
-        gross = (target * fwd).sum() + cash * rf_monthly
-        net = gross - cost
-
-        drifted = target * (1 + fwd) / (1 + gross)
+        gross, net, turnover, cost, new_drifted = portfolio_step(
+            target.to_numpy(), drifted.to_numpy(), fwd.to_numpy(), cost_per_side, rf_monthly)
+        drifted = pd.Series(new_drifted, index=tickers)
 
         gross_list.append(gross)
         net_list.append(net)

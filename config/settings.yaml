@@ -33,3 +33,39 @@ paths:
   processed_dir: "data/processed"
   reports_dir: "reports"
   universe: "config/universe.yaml"
+
+# ---------------- Phase 3: RL agent ----------------
+# Downside penalty lambda in the reward:
+#   reward = log(1 + net) - lambda * min(0, net - rf_monthly)^2
+risk_profiles:
+  conservative: 10
+  moderate: 4
+  aggressive: 1
+
+rl:
+  episode_months: 24        # random start inside TRAIN, cut at train end
+  max_stock_weight: 0.20    # cap per stock; the excess goes to cash
+  action_bound: 5.0         # scores are clipped to [-5, 5] before softmax
+  n_envs: 4
+  total_timesteps: 200000
+  eval_every: 10000         # evaluate on validation every N timesteps
+  patience: 5               # stop after this many evaluations without improvement
+  seeds:
+    moderate: [0, 1, 2, 3, 4]
+    conservative: [0, 1, 2]
+    aggressive: [0, 1, 2]
+  ppo:
+    learning_rate: 0.0003
+    n_steps: 512            # per env, per update
+    batch_size: 128
+    n_epochs: 10
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.0
+    net_arch: [64, 64]
+  quick:
+    total_timesteps: 10000
+    seeds: [0]
+
+models_dir: "models"

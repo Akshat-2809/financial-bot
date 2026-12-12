@@ -1,0 +1,4 @@
+timestamp,quick,profile,seed,timesteps_planned,timesteps_trained,best_step,n_evaluations,minutes,risk_lambda,episode_months,max_stock_weight,action_bound,n_envs,eval_every,patience,net_arch,learning_rate,n_steps,batch_size,n_epochs,gamma,gae_lambda,clip_range,ent_coef,cost_per_side,best_val_sharpe,final_val_sharpe,train_sharpe_best,train_sharpe_final
+2026-12-12T23:28:45,True,conservative,0,10000,10240,10000,2,0.03,10,24,0.2,5.0,4,10000,5,"[64, 64]",0.0003,512,128,10,0.99,0.95,0.2,0.0,0.0015,1.1316,1.1236,0.819,0.8291
+2026-12-12T23:28:47,True,moderate,0,10000,10240,10000,2,0.02,4,24,0.2,5.0,4,10000,5,"[64, 64]",0.0003,512,128,10,0.99,0.95,0.2,0.0,0.0015,1.1302,1.1218,0.8163,0.8258
+2026-12-12T23:28:49,True,aggressive,0,10000,10240,10000,2,0.02,1,24,0.2,5.0,4,10000,5,"[64, 64]",0.0003,512,128,10,0.99,0.95,0.2,0.0,0.0015,1.1312,1.1218,0.8133,0.8201

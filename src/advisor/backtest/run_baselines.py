@@ -46,6 +46,14 @@ def format_table(table: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def readable_log_axis(ax) -> None:
+    """Log-scale y-axis labelled with plain numbers (0.8, 1.0, 1.5, 2.0, ...)."""
+    ax.set_yscale("log")
+    ax.yaxis.set_major_locator(LogLocator(subs=(1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9), numticks=50))
+    ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
+    ax.yaxis.set_minor_formatter(NullFormatter())
+
+
 def plot_equity(curves: dict[str, pd.Series], start_date, title: str, path) -> None:
     fig, ax = plt.subplots(figsize=(10, 5.5))
     for name, returns in curves.items():
@@ -54,11 +62,7 @@ def plot_equity(curves: dict[str, pd.Series], start_date, title: str, path) -> N
             ax.plot(curve.index, curve, label=name, color="grey", linestyle="--", linewidth=1.5)
         else:
             ax.plot(curve.index, curve, label=name, linewidth=1.8)
-    ax.set_yscale("log")
-    # Plain numbers (0.8, 1.0, 2.0, ...) instead of powers of ten on the log axis.
-    ax.yaxis.set_major_locator(LogLocator(subs=(1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9), numticks=50))
-    ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
-    ax.yaxis.set_minor_formatter(NullFormatter())
+    readable_log_axis(ax)
     ax.set_title(title)
     ax.set_ylabel("Value of ₹1, after costs (log scale)")
     ax.grid(alpha=0.3)
